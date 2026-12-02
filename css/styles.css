@@ -8,6 +8,7 @@
   --texto: #1f1612;
   --texto-suave: #5a4a42;
   --borde: #d8c8b8;
+  --error: #b3261e;
   --fuente-principal: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
@@ -440,6 +441,21 @@ textarea.control-formulario {
   color: var(--primario);
   font: inherit;
   cursor: pointer;
+}
+
+/* Mensajes de validación del formulario */
+.mensaje-error {
+  margin: 0;
+  color: var(--error);
+  font-size: 0.9rem;
+}
+
+.mensaje-error:empty {
+  display: none;
+}
+
+.control-formulario.campo-invalido {
+  border-color: var(--error);
 }
 
 .acciones-formulario {
