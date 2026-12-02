@@ -32,7 +32,7 @@
                 a otros lectores a descubrir nuevas lecturas.
             </p>
 
-            <form action="#" method="post" enctype="multipart/form-data">
+            <form id="formulario-compartir" action="#" method="post" enctype="multipart/form-data">
 
                 <div class="fila-formulario">
                     <div class="campo-formulario">
@@ -58,7 +58,11 @@
                         <option value="historia">Historia</option>
                     </select>
                 </div>
-
+            <div class="campo-formulario">
+                <label for="correo">Correo electrónico</label>
+                <input class="control-formulario" type="email" id="correo" name="correo"
+                    placeholder="ejemplo@correo.com">
+            </div>
                 <div class="campo-formulario">
                     <label for="descripcion">Descripción</label>
                     <textarea class="control-formulario" id="descripcion" name="descripcion"
