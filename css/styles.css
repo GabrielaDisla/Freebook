@@ -466,6 +466,15 @@ textarea.control-formulario {
   margin-top: 24px;
 }
 
+.sin-resultados {
+  margin: 16px 0 0;
+  padding: 16px;
+  border: 1px dashed var(--borde);
+  border-radius: 6px;
+  color: var(--texto-suave);
+  text-align: center;
+}
+
 /* En móvil todo queda en una columna; en pantallas amplias aprovechamos el ancho. */
 @media (min-width: 600px) {
   .lista-libros,

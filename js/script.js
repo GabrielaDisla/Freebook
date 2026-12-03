@@ -20,6 +20,42 @@ function filtrarLibros(termino) {
             libro.style.display = "none";
         }
     });
+
+    mostrarSinResultados(contarLibrosVisibles(libros), termino.trim());
+}
+
+// Cuenta cuántas tarjetas siguen visibles después de buscar y filtrar.
+function contarLibrosVisibles(libros) {
+    let visibles = 0;
+
+    libros.forEach(function(libro) {
+        if (getComputedStyle(libro).display !== "none") {
+            visibles++;
+        }
+    });
+
+    return visibles;
+}
+
+// Muestra un aviso cuando no queda ningún libro en pantalla.
+function mostrarSinResultados(cantidad, termino) {
+    const aviso = document.getElementById("sin-resultados");
+
+    if (!aviso) {
+        return;
+    }
+
+    if (cantidad === 0) {
+        if (termino !== "") {
+            aviso.textContent = "No se encontraron libros para \"" + termino + "\".";
+        } else {
+            aviso.textContent = "No hay libros en las categorías marcadas.";
+        }
+        aviso.hidden = false;
+    } else {
+        aviso.textContent = "";
+        aviso.hidden = true;
+    }
 }
 
 // Detecta cuando el usuario escribe en el buscador.
@@ -28,6 +64,22 @@ const buscador = document.getElementById("buscar-libro");
 if (buscador) {
     buscador.addEventListener("input", function() {
         filtrarLibros(buscador.value);
+    });
+}
+
+// Los filtros de categoría también cambian cuántos libros se ven.
+const filtrosCatalogo = document.getElementById("filtros-catalogo");
+
+if (filtrosCatalogo && buscador) {
+    filtrosCatalogo.addEventListener("change", function() {
+        filtrarLibros(buscador.value);
+    });
+
+    // "Limpiar filtros" desmarca las casillas después del evento reset.
+    filtrosCatalogo.addEventListener("reset", function() {
+        setTimeout(function() {
+            filtrarLibros(buscador.value);
+        }, 0);
     });
 }
 
