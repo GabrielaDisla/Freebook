@@ -78,6 +78,11 @@
                     </div>
                     <a class="boton" href="subir-libro.html">Compartir un libro</a>
                 </div>
+                    <div class="buscador-libros">
+                        <label for="buscar-libro">Buscar libros:</label>
+                        <input type="search" id="buscar-libro"
+                            placeholder="Escribe el título o autor...">
+                </div>
 
                 <div class="lista-libros" id="lista-libros">
 
@@ -85,6 +90,7 @@
                         <img class="portada-libro" src="img/libros/novela.png" alt="Portada de ejemplo para novela">
                         <span class="etiqueta-categoria">Novela</span>
                         <h3>Cien años de soledad</h3>
+                        <p>Autor: Gabriel García Márquez</p>
                         <p>La historia de siete generaciones de la familia Buendía en el pueblo ficticio de Macondo.</p>
                         <details class="detalle-libro">
                         <summary>Ver descripción</summary>
@@ -100,6 +106,7 @@
                         <img class="portada-libro" src="img/libros/fantasia.png" alt="Portada de ejemplo para fantasía">
                         <span class="etiqueta-categoria">Fantasía</span>
                         <h3>El nombre del viento</h3>
+                        <p>Autor: Patrick Rothfuss</p>
                         <p>La leyenda de Kvothe, un músico, mendigo y mago extraordinario que relata su propia historia.</p>
                         <details class="detalle-libro">
                             <summary>Ver descripción</summary>
@@ -115,6 +122,7 @@
                         <img class="portada-libro" src="img/libros/ciencia.png" alt="Portada de ejemplo para ciencia">
                         <span class="etiqueta-categoria">Ciencia</span>
                         <h3>Breve historia del tiempo</h3>
+                        <p>Autor: Stephen Hawking</p>
                         <p>Una exploración accesible sobre el origen del universo, los agujeros negros y la naturaleza del tiempo.</p>
                         <details class="detalle-libro">
                             <summary>Ver descripción</summary>
@@ -130,6 +138,7 @@
                         <img class="portada-libro" src="img/libros/historia.png" alt="Portada de ejemplo para historia">
                         <span class="etiqueta-categoria">Historia</span>
                         <h3>Sapiens: De animales a dioses</h3>
+                        <p>Autor: Yuval Noah Harari</p>
                         <p>Un recorrido fascinante por la evolución de la humanidad, desde la Edad de Piedra hasta el siglo XXI.</p>
                         <details class="detalle-libro">
                             <summary>Ver descripción</summary>
@@ -141,6 +150,8 @@
                         </details>
                     </article>
                 </div>
+
+                <p class="sin-resultados" id="sin-resultados" role="status" hidden></p>
             </section>
         </div>
     </main>
@@ -148,7 +159,7 @@
     <footer class="pie-pagina">
         <p>FreeBook · Proyecto educativo</p>
     </footer>
-
+    <script src="js/script.js"></script>
 </body>
 
 </html>

@@ -32,19 +32,21 @@
                 a otros lectores a descubrir nuevas lecturas.
             </p>
 
-            <form action="#" method="post" enctype="multipart/form-data">
+            <form id="formulario-compartir" action="#" method="post" enctype="multipart/form-data" novalidate>
 
                 <div class="fila-formulario">
                     <div class="campo-formulario">
                         <label for="titulo">Título del libro</label>
                         <input class="control-formulario" type="text" id="titulo" name="titulo"
                             placeholder="Escribe el título del libro">
+                        <p class="mensaje-error" id="error-titulo"></p>
                     </div>
 
                     <div class="campo-formulario">
                         <label for="autor">Autor</label>
                         <input class="control-formulario" type="text" id="autor" name="autor"
                             placeholder="Nombre del autor">
+                        <p class="mensaje-error" id="error-autor"></p>
                     </div>
                 </div>
 
@@ -57,18 +59,28 @@
                         <option value="ciencia">Ciencia</option>
                         <option value="historia">Historia</option>
                     </select>
+                    <p class="mensaje-error" id="error-categoria"></p>
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="correo">Correo electrónico</label>
+                    <input class="control-formulario" type="email" id="correo" name="correo"
+                        placeholder="ejemplo@correo.com">
+                    <p class="mensaje-error" id="error-correo"></p>
                 </div>
 
                 <div class="campo-formulario">
                     <label for="descripcion">Descripción</label>
                     <textarea class="control-formulario" id="descripcion" name="descripcion"
                         placeholder="Describe brevemente el libro"></textarea>
+                    <p class="mensaje-error" id="error-descripcion"></p>
                 </div>
 
                 <div class="campo-formulario">
                     <label for="archivo">Seleccionar archivo PDF</label>
                     <input class="control-formulario" type="file" id="archivo" name="archivo"
                         accept=".pdf,application/pdf">
+                    <p class="mensaje-error" id="error-archivo"></p>
                 </div>
 
                 <p class="aviso-formulario">
@@ -89,7 +101,7 @@
     <footer class="pie-pagina">
         <p>FreeBook · Proyecto educativo</p>
     </footer>
-
+    <script src="js/script.js"></script>
 </body>
 
 </html>

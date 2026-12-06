@@ -8,6 +8,8 @@
   --texto: #1f1612;
   --texto-suave: #5a4a42;
   --borde: #d8c8b8;
+  --error: #b3261e;
+  --fondo-error: #fff4f2;
   --fuente-principal: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
@@ -297,7 +299,25 @@ summary:focus-visible {
   accent-color: var(--primario);
   cursor: pointer;
 }
+/* Buscador del catálogo */
+.buscador-libros {
+  margin-bottom: 16px;
+}
 
+#buscar-libro {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--borde);
+  border-radius: 4px;
+  background-color: var(--blanco);
+  color: var(--texto);
+}
+
+#buscar-libro::placeholder {
+  color: var(--texto-suave);
+}
 /* Las tarjetas usan el mismo borde, espacio interior y etiqueta de categoría. */
 #libros {
   min-width: 0;
@@ -443,12 +463,52 @@ textarea.control-formulario {
   cursor: pointer;
 }
 
+/* El error se lee debajo del campo y se ajusta al espacio disponible. */
+.mensaje-error {
+  margin: 0;
+  color: var(--error);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.mensaje-error:empty {
+  display: none;
+}
+
+.control-formulario.campo-invalido {
+  border-color: var(--error);
+  background-color: var(--fondo-error);
+  box-shadow: inset 0 0 0 1px var(--error);
+}
+
+/* Al corregir un campo, el contorno sigue indicando dónde está el foco. */
+.control-formulario.campo-invalido:focus-visible {
+  outline-color: var(--error);
+}
+
 .acciones-formulario {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
   margin-top: 24px;
+}
+
+/* Destacamos el aviso y evitamos que una búsqueda larga se salga del recuadro. */
+.sin-resultados {
+  margin: 16px 0 0;
+  padding: 16px;
+  border: 1px solid var(--borde);
+  border-left: 4px solid var(--acento);
+  border-radius: 4px;
+  background-color: var(--fondo);
+  color: var(--primario);
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
 /* En móvil todo queda en una columna; en pantallas amplias aprovechamos el ancho. */
