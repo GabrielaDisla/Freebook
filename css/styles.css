@@ -210,6 +210,27 @@ button {
   color: var(--primario);
 }
 
+.boton-peligro {
+  border-color: var(--error);
+  background-color: var(--error);
+  color: var(--blanco);
+}
+
+.boton-peligro:hover:not(:disabled) {
+  background-color: #8c1d18;
+}
+
+.acciones-tarjeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.acciones-tarjeta form {
+  margin: 0;
+}
+
 .boton:disabled {
   opacity: 0.55;
   cursor: not-allowed;

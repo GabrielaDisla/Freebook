@@ -3,6 +3,7 @@ session_start();
 require_once "conexion.php";
 
 $usuarioActual = $_SESSION['nombre'] ?? $_SESSION['usuario'] ?? null;
+$usuarioID = $_SESSION['usuario_ID'] ?? null;
 
 $consulta = "SELECT * FROM libros ORDER BY fecha_publicacion DESC";
 $resultado = $conexion->query($consulta);
@@ -121,6 +122,16 @@ $resultado = $conexion->query($consulta);
                                     <a class="boton" href="<?php echo htmlspecialchars($libro['Archivo'], ENT_QUOTES, 'UTF-8'); ?>" download>
                                         Descargar PDF
                                     </a>
+                                <?php endif; ?>
+
+                                <?php if ($usuarioID && (int) $libro['usuario_ID'] === (int) $usuarioID): ?>
+                                    <div class="acciones-tarjeta">
+                                        <a class="boton boton-secundario" href="editar-libro.php?id=<?php echo (int) $libro['ID']; ?>">Editar</a>
+                                        <form action="eliminar-libro.php" method="post" onsubmit="return confirm('¿Seguro que quieres eliminar este libro?');">
+                                            <input type="hidden" name="id" value="<?php echo (int) $libro['ID']; ?>">
+                                            <button class="boton boton-peligro" type="submit">Eliminar</button>
+                                        </form>
+                                    </div>
                                 <?php endif; ?>
 
                                 <details class="detalle-libro">
