@@ -1,6 +1,8 @@
-```php
 <?php
+session_start();
 require_once "conexion.php";
+
+$usuarioActual = $_SESSION['nombre'] ?? $_SESSION['usuario'] ?? null;
 
 $consulta = "SELECT * FROM libros ORDER BY fecha_publicacion DESC";
 $resultado = $conexion->query($consulta);
@@ -29,6 +31,13 @@ $resultado = $conexion->query($consulta);
         <a href="index.php" aria-current="page">Inicio</a>
         <a href="index.php#libros">Libros</a>
         <a href="subir-libro.html">Compartir libro</a>
+        <?php if ($usuarioActual): ?>
+            <span class="usuario-sesion">Hola, <?php echo htmlspecialchars($usuarioActual, ENT_QUOTES, 'UTF-8'); ?></span>
+            <a href="logout.php">Cerrar sesión</a>
+        <?php else: ?>
+            <a href="login.php">Iniciar sesión</a>
+            <a href="registro.php">Registrarse</a>
+        <?php endif; ?>
     </nav>
 
     <main class="contenido-principal">
@@ -141,4 +150,3 @@ $resultado = $conexion->query($consulta);
 </body>
 
 </html>
-```
