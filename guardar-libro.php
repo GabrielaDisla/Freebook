@@ -1,4 +1,3 @@
-```php
 <?php
 session_start();
 require_once "conexion.php";
@@ -66,4 +65,3 @@ if ($stmt->execute()) {
 $stmt->close();
 $conexion->close();
 ?>
-```

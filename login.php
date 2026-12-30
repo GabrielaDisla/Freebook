@@ -1,4 +1,3 @@
-```php
 <?php
 session_start();
 require_once "conexion.php";
@@ -97,4 +96,3 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 </body>
 
 </html>
-```
