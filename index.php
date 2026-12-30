@@ -1,3 +1,10 @@
+<?php
+require_once "conexion.php";
+
+$consulta = "SELECT * FROM libros ORDER BY fecha_publicacion DESC";
+$resultado = $conexion->query($consulta);
+?>
+
 <!DOCTYPE html>
 <html lang="es">
 
