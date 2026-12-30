@@ -25,8 +25,8 @@ $resultado = $conexion->query($consulta);
 
     <!-- El mismo menú conecta las dos páginas. -->
     <nav class="menu" aria-label="Menú principal">
-        <a href="index.html" aria-current="page">Inicio</a>
-        <a href="index.html#libros">Libros</a>
+        <a href="index.php" aria-current="page">Inicio</a>
+        <a href="index.php#libros">Libros</a>
         <a href="subir-libro.html">Compartir libro</a>
     </nav>
 
@@ -81,81 +81,44 @@ $resultado = $conexion->query($consulta);
                 <div class="cabecera-seccion">
                     <div>
                         <h2 id="titulo-libros">Libros</h2>
-                        <p>Lecturas de ejemplo para nuestra biblioteca.</p>
+                        <p>Lecturas disponibles en nuestra biblioteca.</p>
                     </div>
                     <a class="boton" href="subir-libro.html">Compartir un libro</a>
                 </div>
-                    <div class="buscador-libros">
-                        <label for="buscar-libro">Buscar libros:</label>
-                        <input type="search" id="buscar-libro"
-                            placeholder="Escribe el título o autor...">
+
+                <div class="buscador-libros">
+                    <label for="buscar-libro">Buscar libros:</label>
+                    <input type="search" id="buscar-libro"
+                        placeholder="Escribe el título o autor...">
                 </div>
 
                 <div class="lista-libros" id="lista-libros">
 
-                    <article class="tarjeta-libro" data-categoria="novela">
-                        <img class="portada-libro" src="img/libros/novela.png" alt="Portada de ejemplo para novela">
-                        <span class="etiqueta-categoria">Novela</span>
-                        <h3>Cien años de soledad</h3>
-                        <p>Autor: Gabriel García Márquez</p>
-                        <p>La historia de siete generaciones de la familia Buendía en el pueblo ficticio de Macondo.</p>
-                        <details class="detalle-libro">
-                        <summary>Ver descripción</summary>
-                            <p>
-                                Considerada una obra maestra de la literatura hispanoamericana y universal, esta novela narra el origen, 
-                                la evolución y la ruina de Macondo a través de la estirpe de los Buendía. Entre sucesos extraordinarios 
-                                y tragedias familiares, explora temas como la soledad, el destino y la memoria.
-                            </p>
-                        </details>
-                    </article>
+                    <?php if ($resultado && $resultado->num_rows > 0): ?>
+                        <?php while ($libro = $resultado->fetch_assoc()): ?>
 
-                    <article class="tarjeta-libro" data-categoria="fantasia">
-                        <img class="portada-libro" src="img/libros/fantasia.png" alt="Portada de ejemplo para fantasía">
-                        <span class="etiqueta-categoria">Fantasía</span>
-                        <h3>El nombre del viento</h3>
-                        <p>Autor: Patrick Rothfuss</p>
-                        <p>La leyenda de Kvothe, un músico, mendigo y mago extraordinario que relata su propia historia.</p>
-                        <details class="detalle-libro">
-                            <summary>Ver descripción</summary>
-                            <p>
-                                En una posada en tierra de nadie, un hombre se dispone a relatar por primera vez la auténtica 
-                                historia de su vida. Desde su infancia en una troupe de artistas itinerantes hasta sus años en la Universidad 
-                                aprendiendo los secretos de la magia y buscando a los misteriosos Chandrian.
-                            </p>
-                        </details>
-                    </article>
+                            <article class="tarjeta-libro" data-categoria="<?php echo htmlspecialchars(strtolower($libro['Categoria']), ENT_QUOTES, 'UTF-8'); ?>">
 
-                    <article class="tarjeta-libro" data-categoria="ciencia">
-                        <img class="portada-libro" src="img/libros/ciencia.png" alt="Portada de ejemplo para ciencia">
-                        <span class="etiqueta-categoria">Ciencia</span>
-                        <h3>Breve historia del tiempo</h3>
-                        <p>Autor: Stephen Hawking</p>
-                        <p>Una exploración accesible sobre el origen del universo, los agujeros negros y la naturaleza del tiempo.</p>
-                        <details class="detalle-libro">
-                            <summary>Ver descripción</summary>
-                            <p>
-                                El célebre físico teórico explica de manera clara y sin fórmulas complejas los grandes misterios del cosmos: 
-                                desde el Big Bang y la expansión del universo hasta la mecánica cuántica, la teoría de la relatividad y la búsqueda 
-                                de una teoría unificada que explique todo lo que nos rodea.
-                            </p>
-                        </details>
-                    </article>
+                                <span class="etiqueta-categoria">
+                                    <?php echo htmlspecialchars($libro['Categoria'], ENT_QUOTES, 'UTF-8'); ?>
+                                </span>
 
-                    <article class="tarjeta-libro" data-categoria="historia">
-                        <img class="portada-libro" src="img/libros/historia.png" alt="Portada de ejemplo para historia">
-                        <span class="etiqueta-categoria">Historia</span>
-                        <h3>Sapiens: De animales a dioses</h3>
-                        <p>Autor: Yuval Noah Harari</p>
-                        <p>Un recorrido fascinante por la evolución de la humanidad, desde la Edad de Piedra hasta el siglo XXI.</p>
-                        <details class="detalle-libro">
-                            <summary>Ver descripción</summary>
-                            <p>
-                                Este libro analiza cómo el Homo sapiens logró dominar el planeta gracias a su capacidad de 
-                                cooperar en grandes grupos y crear ficciones compartidas como el dinero, las religiones, 
-                                los imperios y los derechos humanos, transformando por completo el curso de la historia.
-                            </p>
-                        </details>
-                    </article>
+                                <h3><?php echo htmlspecialchars($libro['Titulo'], ENT_QUOTES, 'UTF-8'); ?></h3>
+
+                                <p>Autor: <?php echo htmlspecialchars($libro['Autor'], ENT_QUOTES, 'UTF-8'); ?></p>
+
+                                <details class="detalle-libro">
+                                    <summary>Ver descripción</summary>
+                                    <p><?php echo htmlspecialchars($libro['Descripcion'] ?? '', ENT_QUOTES, 'UTF-8'); ?></p>
+                                </details>
+
+                            </article>
+
+                        <?php endwhile; ?>
+                    <?php else: ?>
+                        <p>No hay libros publicados todavía.</p>
+                    <?php endif; ?>
+
                 </div>
 
                 <p class="sin-resultados" id="sin-resultados" role="status" hidden></p>
@@ -166,6 +129,7 @@ $resultado = $conexion->query($consulta);
     <footer class="pie-pagina">
         <p>FreeBook · Proyecto educativo</p>
     </footer>
+
     <script src="js/script.js"></script>
 </body>
 
