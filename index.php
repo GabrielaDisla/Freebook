@@ -1,3 +1,4 @@
+```php
 <?php
 require_once "conexion.php";
 
@@ -60,8 +61,8 @@ $resultado = $conexion->query($consulta);
                                     value="fantasia" aria-controls="lista-libros">
                                 <span>Fantasía</span>
                             </label>
-                            <label class="opcion-categoria" for="categoria-ciencia">
-                                <input class="filtro-categoria" type="checkbox" id="categoria-ciencia" name="categoria"
+                            <label class="opcion-categoria" for="categoria-ciencia" name="categoria">
+                                <input class="filtro-categoria" type="checkbox" id="categoria-ciencia"
                                     value="ciencia" aria-controls="lista-libros">
                                 <span>Ciencia</span>
                             </label>
@@ -107,6 +108,12 @@ $resultado = $conexion->query($consulta);
 
                                 <p>Autor: <?php echo htmlspecialchars($libro['Autor'], ENT_QUOTES, 'UTF-8'); ?></p>
 
+                                <?php if (!empty($libro['Archivo'])): ?>
+                                    <a class="boton" href="<?php echo htmlspecialchars($libro['Archivo'], ENT_QUOTES, 'UTF-8'); ?>" download>
+                                        Descargar PDF
+                                    </a>
+                                <?php endif; ?>
+
                                 <details class="detalle-libro">
                                     <summary>Ver descripción</summary>
                                     <p><?php echo htmlspecialchars($libro['Descripcion'] ?? '', ENT_QUOTES, 'UTF-8'); ?></p>
@@ -134,3 +141,4 @@ $resultado = $conexion->query($consulta);
 </body>
 
 </html>
+```
